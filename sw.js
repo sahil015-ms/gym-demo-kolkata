@@ -1,4 +1,4 @@
-const V = 'v-b9818bc3';   // ship_app stamps a new value here on every deploy, so browsers always pick up the new version
+const V = 'v-952a2a8e';   // ship_app stamps a new value here on every deploy, so browsers always pick up the new version
 const SHELL = ['/', '/offline.html', '/style.css', '/app.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())));
 // A NEW version replaced an older one: drop the old caches and reload open pages ONCE, so the visitor sees the new site at once.

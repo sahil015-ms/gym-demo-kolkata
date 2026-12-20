@@ -3,81 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
-<meta name="description" content="Gym Demo Website">
+<meta name="theme-color" content="#f43f5e">
+<meta name="description" content="Elite Fitness Gym - Professional Demo Website">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/style.css">
-<title>Gym Demo</title>
-<meta name="coolbot-build" content="b-5c5a9a8f5a">
+<title>Elite Fitness & Gym - Kolkata</title>
+<meta name="coolbot-build" content="b-20cd33b1dd">
 </head>
 <body>
 <div id="offline" class="offline" hidden>Offline mode</div>
+
+<header class="header">
+  <div class="header-content">
+    <div class="badge">🔥 Kolkata Gym Demo Showcase</div>
+    <h1 id="gym-name">Elite Fitness Studio</h1>
+    <p id="gym-address" class="address">11, Ram Mohan Bera Lane, Beniapukur, Kolkata</p>
+    <div class="quick-contact">
+      <a href="tel:+919830012345" class="cta-btn phone-btn">📞 Call Now: <span id="gym-phone">+91 98300 12345</span></a>
+      <a href="#contact" class="cta-btn">Get Your Business Website 🚀</a>
+    </div>
+  </div>
+</header>
+
 <main class="wrap">
-  <h1 id="gym-name"></h1>
-  <p id="gym-address"></p>
-  <p>A professionally designed website to showcase your gym and attract more members!</p>
-  <div id="features"></div>
-  <p><strong>Contact us today to get your own website!</strong></p>
-  <p><strong>Phone:</strong> <span id="gym-phone"></span></p>
+  <!-- Gym Switcher -->
+  <section class="card selector-card" id="gym-switcher">
+    <h2>Select Gym Demo (Top Kolkata Listings)</h2>
+    <p class="subtext">Tap any gym below to preview its custom designed website layout:</p>
+    <div class="gym-buttons" id="gym-buttons">
+      <!-- Buttons populated via JS -->
+    </div>
+  </section>
+
+  <!-- Hero Banner / Visual -->
+  <section class="card hero-card">
+    <div class="hero-banner">
+      <div class="hero-overlay">
+        <h2>Transform Your Body, Transform Your Life</h2>
+        <p>State-of-the-art equipment, certified personal trainers, and high-energy group classes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="card">
+    <h2>Why Train With Us?</h2>
+    <div class="features-grid" id="features">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Membership Plans -->
+  <section class="card" id="membership-pricing">
+    <h2>Membership Plans</h2>
+    <div class="pricing-grid">
+      <div class="price-box">
+        <h3>Monthly</h3>
+        <div class="price">₹1,499<span>/mo</span></div>
+        <ul>
+          <li>Full Gym Access</li>
+          <li>Locker Facility</li>
+          <li>Basic Fitness Assessment</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Choose Plan</a>
+      </div>
+      <div class="price-box popular">
+        <div class="pop-tag">Most Popular</div>
+        <h3>Quarterly</h3>
+        <div class="price">₹3,999<span>/3 mos</span></div>
+        <ul>
+          <li>All Monthly Benefits</li>
+          <li>2 Personal Training Sessions</li>
+          <li>Diet & Nutrition Guidance</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Choose Plan</a>
+      </div>
+      <div class="price-box">
+        <h3>Annual</h3>
+        <div class="price">₹11,999<span>/yr</span></div>
+        <ul>
+          <li>Unlimited VIP Access</li>
+          <li>Custom Workout Chart</li>
+          <li>Guest Passes (2/mo)</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Choose Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Pitch Section for Business Owners -->
+  <section class="card pitch-card" id="business-pitch">
+    <h2>🏋️‍♂️ Are you a Gym Owner in Kolkata without a Website?</h2>
+    <p>Having a professional PWA website like this helps you get <strong>3x more local inquiries</strong> from Google search and Instagram!</p>
+    <div class="pitch-box">
+      <p>✨ <strong>Special Offer:</strong> Get your lightning-fast mobile-friendly website ready in 24 hours.</p>
+      <a href="https://wa.me/?text=Hi,%20I%20saw%20the%20gym%20demo%20website%20for%20Kolkata%20and%20want%20one%20for%20my%20business!" target="_blank" class="whatsapp-btn">💬 Chat on WhatsApp for Website</a>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <p>Demo created for Kolkata Local Business Outreach | <a href="#" style="color:#f43f5e">Back to Top ↑</a></p>
+</footer>
+
 <script src="/app.js"></script>
 <script>
-  // Gym data will be loaded here dynamically
   const gymData = [
     {
-      name: "Adarsha Sangha Club and Gym",
-      address: "11, Ram Mohan Bera Lane, Beniapukur, Kolkata, West Bengal, 700046",
+      id: 0,
+      name: "Adarsha Sangha Club & Gym",
+      address: "11, Ram Mohan Bera Lane, Beniapukur, Kolkata - 700046",
       phone: "+91 98300 12345",
-      features: ["Modern Equipment", "Experienced Trainers", "Fitness Classes"]
+      features: [
+        {title: "Modern Equipment", desc: "Latest weight training and resistance machines."},
+        {title: "Certified Trainers", desc: "Expert guidance for safe and fast muscle gain."},
+        {title: "Spacious Workout Floor", desc: "Clean, ventilated, and fully mirrored space."}
+      ]
     },
     {
-      name: "Nobodoy Gym",
-      address: "Subhas Nagar Road, Gorabazar, South Dumdum, Kolkata, West Bengal, 700065",
+      id: 1,
+      name: "Nobodoy Gym & Fitness",
+      address: "Subhas Nagar Road, Gorabazar, South Dumdum, Kolkata - 700065",
       phone: "+91 98300 54321",
-      features: ["Cardio Zone", "Strength Training", "Personal Training"]
+      features: [
+        {title: "Cardio Zone", desc: "Treadmills, cross trainers, and stationary bikes."},
+        {title: "Strength & Conditioning", desc: "Heavy dumbbells, racks, and Olympic barbells."},
+        {title: "Personal Training", desc: "Customized 1-on-1 fat loss & bodybuilding programs."}
+      ]
     },
     {
-      name: "Debonair Multy Gym & Swimming Club",
-      address: "Manujendra Dutta Road, Gorabazar, South Dumdum, Kolkata, West Bengal, 700028",
+      id: 2,
+      name: "Debonair Multy Gym & Swimming",
+      address: "Manujendra Dutta Road, Gorabazar, South Dumdum, Kolkata - 700028",
       phone: "+91 98300 67890",
-      features: ["Swimming Pool", "Gymnasium", "Locker Facilities"]
+      features: [
+        {title: "Swimming Pool", desc: "Clean temperature-managed pool for cardio & endurance."},
+        {title: "Full Gymnasium", desc: "Complete range of free weights and machines."},
+        {title: "Locker & Shower", desc: "Secure lockers and hygienic shower facilities."}
+      ]
     },
     {
-      name: "Talwarkars Gym",
-      address: "Burdwan Road, Alipore, Kolkata, West Bengal, 700027",
+      id: 3,
+      name: "Talwar Fitness & Gym",
+      address: "Burdwan Road, Alipore, Kolkata - 700027",
       phone: "+91 98300 11223",
-      features: ["Advanced Training Programs", "Nutrition Guidance", "Group Fitness"]
+      features: [
+        {title: "Advanced Training", desc: "CrossFit, HIIT, and strength conditioning."},
+        {title: "Nutrition Bar", desc: "Protein shakes, fresh smoothies, and healthy snacks."},
+        {title: "Group Fitness", desc: "Zumba, aerobics, and yoga sessions weekly."}
+      ]
     },
     {
-      name: "Gym X Fitness Studio (Kankurgachi)",
-      address: "p-252 2nd floor, CIT Road, Phoolbagan, Maniktala, Kolkata, West Bengal, 700054",
+      id: 4,
+      name: "Gym X Fitness Studio",
+      address: "CIT Road, Phoolbagan, Maniktala, Kolkata - 700054",
       phone: "+91 98300 44556",
-      features: ["Functional Training", "Yoga & Pilates", "Holistic Wellness"]
+      features: [
+        {title: "Functional Training", desc: "Kettlebells, battle ropes, and agility ladders."},
+        {title: "Yoga & Pilates", desc: "Flexible mobility and core strengthening classes."},
+        {title: "Holistic Wellness", desc: "Steam bath, sauna, and relaxation lounge."}
+      ]
     }
   ];
 
-  // Function to display gym data
-  function displayGymData(index) {
+  function renderGym(index) {
     const gym = gymData[index];
     document.getElementById('gym-name').innerText = gym.name;
     document.getElementById('gym-address').innerText = gym.address;
     document.getElementById('gym-phone').innerText = gym.phone;
+    document.querySelector('.phone-btn').setAttribute('href', `tel:${gym.phone}`);
 
-    const featuresDiv = document.getElementById('features');
-    featuresDiv.innerHTML = '<ul>';
-    gym.features.forEach(feature => {
-      featuresDiv.innerHTML += `<li>${feature}</li>`;
+    const featuresContainer = document.getElementById('features');
+    featuresContainer.innerHTML = gym.features.map(f => `
+      <div class="feature-card">
+        <h3>⚡ ${f.title}</h3>
+        <p>${f.desc}</p>
+      </div>
+    `).join('');
+
+    // Highlight active button
+    document.querySelectorAll('.gym-btn').forEach((btn, idx) => {
+      if(idx === index) btn.classList.add('active');
+      else btn.classList.remove('active');
     });
-    featuresDiv.innerHTML += '</ul>';
   }
 
-  // Display the first gym's data on load
-  displayGymData(0); 
+  // Render buttons
+  const buttonsContainer =id => document.getElementById('gym-buttons');
+  document.getElementById('gym-buttons').innerHTML = gymData.map((g, idx) => `
+    <button class="gym-btn ${idx === 0 ? 'active' : ''}" onclick="renderGym(${idx})">${g.name.split(' ')[0]} ${g.name.split(' ')[1] || ''}</button>
+  `).join('');
 
-  // Add logic to cycle through gyms if needed (e.g., by clicking a button)
-  // For now, we'll just display the first one as a demo.
+  // Initial render
+  renderGym(0);
 </script>
 </body>
 </html>

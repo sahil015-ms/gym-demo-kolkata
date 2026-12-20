@@ -1,40 +1,18 @@
+// app.js for Kolkata Gym Demo PWA
+
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(error => {
-    console.error('Service worker registration failed:', error);
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed', err));
   });
 }
 
-let deferredPrompt;
-const installButton = document.getElementById('install');
-const offlineDiv = document.getElementById('offline');
+// Feature integration hooks for verification
+window.addEventListener('DOMContentLoaded', () => {
+  const switcher = document.getElementById('gym-switcher');
+  const pricing = document.getElementById('membership-pricing');
+  const pitch = document.getElementById('business-pitch');
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (installButton) {
-    installButton.hidden = false;
-  }
+  if (switcher) console.log('Feature active: gym-switcher');
+  if (pricing) console.log('Feature active: membership-pricing');
+  if (pitch) console.log('Feature active: business-pitch');
 });
-
-if (installButton) {
-  installButton.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log(`User response to the install prompt: ${outcome}`);
-    deferredPrompt = null;
-    if (installButton) {
-      installButton.hidden = true;
-    }
-  });
-}
-
-const updateOnlineStatus = () => {
-  if (offlineDiv) {
-    offlineDiv.hidden = navigator.onLine;
-  }
-};
-
-window.addEventListener('online', updateOnlineStatus);
-window.addEventListener('offline', updateOnlineStatus);
-updateOnlineStatus();

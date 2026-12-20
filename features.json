@@ -1,0 +1,22 @@
+{
+  "features": [
+    {
+      "id": "gym-switcher",
+      "name": "Live Gym Demo Switcher",
+      "marker": "gym-switcher",
+      "description": "Switch instantly between different Kolkata gym demo layouts and facts."
+    },
+    {
+      "id": "membership-pricing",
+      "name": "Interactive Pricing Plans",
+      "marker": "membership-pricing",
+      "description": "Showcase monthly, quarterly, and annual membership rates with highlighted popular plans."
+    },
+    {
+      "id": "business-pitch",
+      "name": "Owner Outreach & WhatsApp Pitch",
+      "marker": "business-pitch",
+      "description": "Direct call-to-action for gym owners to claim their website and get 3x more local inquiries."
+    }
+  ]
+}
