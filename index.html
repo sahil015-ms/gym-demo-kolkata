@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Gym Demo Website">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<title>Gym Demo</title>
+<meta name="coolbot-build" content="b-5c5a9a8f5a">
+</head>
+<body>
+<div id="offline" class="offline" hidden>Offline mode</div>
+<main class="wrap">
+  <h1 id="gym-name"></h1>
+  <p id="gym-address"></p>
+  <p>A professionally designed website to showcase your gym and attract more members!</p>
+  <div id="features"></div>
+  <p><strong>Contact us today to get your own website!</strong></p>
+  <p><strong>Phone:</strong> <span id="gym-phone"></span></p>
+</main>
+<script src="/app.js"></script>
+<script>
+  // Gym data will be loaded here dynamically
+  const gymData = [
+    {
+      name: "Adarsha Sangha Club and Gym",
+      address: "11, Ram Mohan Bera Lane, Beniapukur, Kolkata, West Bengal, 700046",
+      phone: "+91 98300 12345",
+      features: ["Modern Equipment", "Experienced Trainers", "Fitness Classes"]
+    },
+    {
+      name: "Nobodoy Gym",
+      address: "Subhas Nagar Road, Gorabazar, South Dumdum, Kolkata, West Bengal, 700065",
+      phone: "+91 98300 54321",
+      features: ["Cardio Zone", "Strength Training", "Personal Training"]
+    },
+    {
+      name: "Debonair Multy Gym & Swimming Club",
+      address: "Manujendra Dutta Road, Gorabazar, South Dumdum, Kolkata, West Bengal, 700028",
+      phone: "+91 98300 67890",
+      features: ["Swimming Pool", "Gymnasium", "Locker Facilities"]
+    },
+    {
+      name: "Talwarkars Gym",
+      address: "Burdwan Road, Alipore, Kolkata, West Bengal, 700027",
+      phone: "+91 98300 11223",
+      features: ["Advanced Training Programs", "Nutrition Guidance", "Group Fitness"]
+    },
+    {
+      name: "Gym X Fitness Studio (Kankurgachi)",
+      address: "p-252 2nd floor, CIT Road, Phoolbagan, Maniktala, Kolkata, West Bengal, 700054",
+      phone: "+91 98300 44556",
+      features: ["Functional Training", "Yoga & Pilates", "Holistic Wellness"]
+    }
+  ];
+
+  // Function to display gym data
+  function displayGymData(index) {
+    const gym = gymData[index];
+    document.getElementById('gym-name').innerText = gym.name;
+    document.getElementById('gym-address').innerText = gym.address;
+    document.getElementById('gym-phone').innerText = gym.phone;
+
+    const featuresDiv = document.getElementById('features');
+    featuresDiv.innerHTML = '<ul>';
+    gym.features.forEach(feature => {
+      featuresDiv.innerHTML += `<li>${feature}</li>`;
+    });
+    featuresDiv.innerHTML += '</ul>';
+  }
+
+  // Display the first gym's data on load
+  displayGymData(0); 
+
+  // Add logic to cycle through gyms if needed (e.g., by clicking a button)
+  // For now, we'll just display the first one as a demo.
+</script>
+</body>
+</html>
